@@ -4,8 +4,8 @@
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Dupla:** [Kenai Mendonça] · [Matilde Jorge]\
+**Turma:** [TJ]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -30,6 +30,7 @@
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
+| Analog Infrared Distance Measuring Sensor 20-150cm | 1 | Reconhecimento e medição da distância | Input |
 | [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
 | [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
 | [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
