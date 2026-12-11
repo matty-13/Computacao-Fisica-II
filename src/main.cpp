@@ -3,6 +3,7 @@
 
 #define distSensorPin A0 // Pin connected to the distance sensor
 #define ledPin 6
+#define ledPinD2 2
 #define ledCount 30
 #define distanceThreshold 50
 #define maxBrightnessDistance 470
@@ -10,6 +11,7 @@
 #define maxLedBrightness 60
 
 Adafruit_NeoPixel leds(ledCount, ledPin, NEO_GRB + NEO_KHZ800);
+Adafruit_NeoPixel ledsD2(ledCount, ledPinD2, NEO_GRB + NEO_KHZ800);
 
 void setup() {
   Serial.begin(9600); // Initialize serial communication at 9600 baud rate
@@ -17,6 +19,10 @@ void setup() {
   leds.setBrightness(minLedBrightness);
   leds.clear();
   leds.show();
+  ledsD2.begin();
+  ledsD2.setBrightness(minLedBrightness);
+  ledsD2.clear();
+  ledsD2.show();
 }
 
 void loop() {
@@ -32,10 +38,14 @@ void loop() {
     brightness = constrain(brightness, minLedBrightness, maxLedBrightness);
     leds.setBrightness(brightness);
     leds.fill(leds.Color(255, 255, 255));
+    ledsD2.setBrightness(brightness);
+    ledsD2.fill(ledsD2.Color(255, 255, 255));
   } else {
     leds.clear();
+    ledsD2.clear();
   }
   leds.show();
+  ledsD2.show();
 
   delay(100); // Wait for 1 second before the next reading
 }
