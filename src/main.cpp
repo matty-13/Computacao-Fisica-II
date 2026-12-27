@@ -5,9 +5,7 @@
 #define ledPin 6
 #define ledPinD2 2
 #define ledCount 30
-#define maxMappedDistance 490
 #define initialLedCount 3
-#define distancePerLed 20
 #define maxLedBrightness 60
 
 Adafruit_NeoPixel leds(ledCount, ledPin, NEO_GRB + NEO_KHZ800);
@@ -27,14 +25,11 @@ void setup() {
 
 void loop() {
   int sensorReading = analogRead(distSensorPin);
-  int distance = map(sensorReading, 470, 223, 150, maxMappedDistance);
   Serial.print("Sensor reading: ");
   Serial.print(sensorReading);
-  Serial.print(" | Mapped distance: ");
-  Serial.print(distance);
 
-  int pixelsToLight = initialLedCount +
-                      (maxMappedDistance - distance) / distancePerLed;
+  int pixelsToLight = map(sensorReading, 80, 440,
+                          initialLedCount, ledCount);
   pixelsToLight = constrain(pixelsToLight, 0, ledCount);
   Serial.print(" | Pixels lit: ");
   Serial.println(pixelsToLight);

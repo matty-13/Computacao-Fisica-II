@@ -1,8 +1,8 @@
-# [Nome do projeto]
+# [Dentro duma casca]
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> [«Um objeto que ilumina quando uma companhia se aproxima.»]
 
-![Fotografia principal do protótipo](media/foto-principal.jpg)
+![Fotografia principal do protótipo](fotoprincipal.png)
 
 **Dupla:** [Kenai Mendonça] · [Matilde Jorge]\
 **Turma:** [TJ]\
@@ -12,7 +12,9 @@
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+A motivação por detrás deste objeto surge do projeto artístico que nos encontramos a realizar para a cadeira de Projeto em Artes Tecnologia e Multimédia I, onde exploramos temas como a instabilidade e a ficção que tanto ocupam os dias de hoje - de que modo pode o nosso conforto ao qual nos encontramos tão habituados, por vezes até dependentes, nos pode estar a prejudicar mais do que a ajudar?
+Recorrendo à criação artística enquanto meio que rompe a casca que nela nos isola num conforto ilusório, procuramos através de peças têxteis, provenientes da figura humana, que nelas incorporam a fragilidade da nossa existência e consciência, abordar questões como as relações humanas, a importância do desconforto e a fragmentação da esperança. Para esta peça em particular, focamo-nos na importância e até nesta necessidade que é a conexão humana, a proximidade e a presença.
+
 
 ## b) Referências
 
@@ -31,18 +33,15 @@
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
 | Analog Infrared Distance Measuring Sensor 20-150cm | 1 | Reconhecimento e medição da distância | Input |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Grove Base Shield | 1 | Ligação do sensor e dos atuadores (LEDs) ao Arduino | - |
+| Fita de 30 LEDs RGB c/ conector Grove - 1m | 2 | Emite luz acendendo e apagando os píxeis conforme a aproximação ou o afastamento dum objeto/pessoa do sensor infrared | Output|
+| cabo USB | 1 | ligações e alimentação | I/O |
+| cabo conectores 3 pinos | 1 | ligação do sensor ao Arduino | - |
 
-### Ligação ao computador (se existir)
-
-[Apagar esta secção se o projeto não usar o computador.]
+### Ligação ao computador
 
 | Sentido | O que circula pela porta série | Exemplo |
-|---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
+| Arduino → Computador → Arduino → Led | Os valores do sensor que são então enviados pelo Arduino até ao computador com `Serial.print("Sensor reading: ")` | Os píxeis dos LEDs acendem gradualmente de acordo com o aumento dos valores recolhidos pelo sensor e quando os mesmos valores diminuem, ou seja, quando o objeto/pessoa se afasta do sensor os mesmos píxeis apagam, também, gradualmente |
 
 - **Sketch p5.js:** [link para o repositório]
 - **GitHub Pages:** [link para a página]
@@ -51,36 +50,45 @@
 
 [Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
 
-![Esquema do circuito](media/esquema.png)
+![Esquema do circuito](esquema.jpeg)
 
 | Pino do Arduino | Ligado a |
-|-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
+| [A0] | [sinal do distance Sensor Pin] |
+| [D6] | [LED] |
+| [D2] | [LED] | 
 | 5V / GND | [alimentação] |
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
+No `setup()`, o `Serial.begin(9600)` ativa a comunuicação serial a uma velocidade de 9600 Bd, permitindo enviar as informações e os valores do sensor para o Serial Monitor. De seguida, os LEDs são inicializados `leds.begin()` e é lhes definido o seu valor máximo do brilho como 60 através do `maxLedBrightness` definido para 60. O `leds.clear` faz com que qualquer cor previamente armazenada nos LEDs seja retirada, onde então o `leds.show()` faz com que os LEDs fiquem apagados. Todos estes comandos encontram-se repetidos de modo a serem igualemnte aplicados para o segundo conjunto de LEDs.
 
-```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+De seguida, a cada volta do `loop()` o valor do sensor de distância infrared é lido com o `int sensorReading = analogRead(distSensorPin);` e é então enviado para o Serial Monitor através do `Serial.print("Sensor reading: ");`. Depois o valor do sensor é convertido numa quantidade de LEDs onde 80 corresponde a 3 LEDS e o valor de 440 corresponde a 30 LEDs de acordo com `int pixelsToLight = map(sensorReading, 80, 440, initialLedCount, ledCount);`. Esta conversão serve para que os LEDs possam ser acesos gradualmente de acordo com valores proporcionais, neste caso, acendendo cada LED aproximadamente de 15 em 15. Até aqui o Arduino lê o sensor e transforma os seus valores numa quantidade de LEDs e envia esta informação para o Serial Monitor.
+Através do `pixelsToLight = constrain(pixelsToLight, 0, ledCount);` o número de LEDs fica contido entre o 0 e o 30, de modo a que o programa não se consiga acender mais ou menos que o número de LEDs definido. Com o `if (pixelsToLight > 0) / {leds.fill(leds.Color(255, 255, 255), 0, pixelsToLight); / ledsD2.fill(ledsD2.Color(255, 255, 255), 0, pixelsToLight);}` é definida a cor branca enquanto cor a ser emitida pelos LEDs e é também definida uma direção pela qual os LEDs acendem, a partir do primeiro LED, neste caso indicado pelo 0. O comando `leds.show();` é o que permite as fitas de LEDs estarem prontas para que nelas se tornem visíveis as alterações conforme os valores. Por fim, o `delay(100);` pausa o programa por 100 milissegundos até que o loop retome e repita todo o processo.
+
+```
+SE o valor do sensor ultrapassar o limiar de 80 e for aumentando 
+ENTÃO os LEDs acendem gradualmente 
+SENÃO os LEDs desligam progressivamente de acordo com a diminuição dos valores lidos pelo sensor.
 ```
 
 ### Calibração
 
+A primeira calibração foi manual, de modo a se perceber ao certo a partir de que distância é que o sensor começava a ler os valores corretamente e até que distância ele conseguia reconhecer o objeto/pessoa. Deste modo  `distance = map(distance, 470, 223, 150, 490);` 
+
+No entando, foram-se realizadas várias alterações a esta calibração de modo a que os valores melhor correspondessem ao que desejávamos. Deste modo os valores finais da calibração que acabaram por ficar são os seguintes:
+80 3
+440 30
+
 [Valores lidos no Serial Monitor e limiares escolhidos.]
 
 | Situação | Valor lido |
-|----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
+| ponto de leitura do sensor mais próximo (150mm) | 490 |
+| ponto de leitura do sensor mais afastado (500mm)| 223 |
 | **Limiar escolhido** | **[ ]** |
 
+  
 ### Código
 
 O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
