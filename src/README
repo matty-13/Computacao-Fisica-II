@@ -43,7 +43,7 @@ Recorrendo à criação artística enquanto meio que rompe a casca que nela nos 
 | Sentido | O que circula pela porta série | Exemplo |
 | Arduino → Computador → Arduino → Led | Os valores do sensor que são então enviados pelo Arduino até ao computador com `Serial.print("Sensor reading: ")` | Os píxeis dos LEDs acendem gradualmente de acordo com o aumento dos valores recolhidos pelo sensor e quando os mesmos valores diminuem, ou seja, quando o objeto/pessoa se afasta do sensor os mesmos píxeis apagam, também, gradualmente |
 
-- **Sketch p5.js:** [link para o repositório]
+- **Sketch p5.js:** https://github.com/matty-13/Computacao-Fisica-II 
 - **GitHub Pages:** [link para a página]
 
 ## Esquema do circuito

@@ -1,0 +1,329 @@
+# [Dentro duma casca]
+
+> [«Um objeto que ilumina quando uma companhia se aproxima.»]
+
+![Fotografia principal do protótipo](fotoprincipal.png)
+
+**Dupla:** [Kenai Mendonça] · [Matilde Jorge]\
+**Turma:** [TJ]\
+**Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
+
+---
+
+## a) Conceito / Motivação
+
+A motivação por detrás deste objeto surge do projeto artístico que nos encontramos a realizar para a cadeira de Projeto em Artes Tecnologia e Multimédia I, onde exploramos temas como a instabilidade e a ficção que tanto ocupam os dias de hoje - de que modo pode o nosso conforto ao qual nos encontramos tão habituados, por vezes até dependentes, nos pode estar a prejudicar mais do que a ajudar?
+Recorrendo à criação artística enquanto meio que rompe a casca que nela nos isola num conforto ilusório, procuramos através de peças têxteis, provenientes da figura humana, que nelas incorporam a fragilidade da nossa existência e consciência, abordar questões como as relações humanas, a importância do desconforto e a fragmentação da esperança. Para esta peça em particular, focamo-nos na importância e até nesta necessidade que é a conexão humana, a proximidade e a presença.
+
+
+## b) Referências
+
+[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+
+- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+
+![Referência visual](media/referencia-01.jpg)
+
+## c) Inputs / Outputs
+
+### Componentes
+
+| Componente | Quantidade | Função no projeto | Input / Output |
+|------------|-----------:|-------------------|----------------|
+| Arduino UNO | 1 | Microcontrolador (MCU) | — |
+| Analog Infrared Distance Measuring Sensor 20-150cm | 1 | Reconhecimento e medição da distância | Input |
+| Grove Base Shield | 1 | Ligação do sensor e dos atuadores (LEDs) ao Arduino | - |
+| Fita de 30 LEDs RGB c/ conector Grove - 1m | 2 | Emite luz acendendo e apagando os píxeis conforme a aproximação ou o afastamento dum objeto/pessoa do sensor infrared | Output|
+| cabo USB | 1 | ligações e alimentação | I/O |
+| cabo conectores 3 pinos | 1 | ligação do sensor ao Arduino | - |
+
+### Ligação ao computador
+
+| Sentido | O que circula pela porta série | Exemplo |
+| Arduino → Computador → Arduino → Led | Os valores do sensor que são então enviados pelo Arduino até ao computador com `Serial.print("Sensor reading: ")` | Os píxeis dos LEDs acendem gradualmente de acordo com o aumento dos valores recolhidos pelo sensor e quando os mesmos valores diminuem, ou seja, quando o objeto/pessoa se afasta do sensor os mesmos píxeis apagam, também, gradualmente |
+
+- **Sketch p5.js:** https://github.com/matty-13/Computacao-Fisica-II 
+- **GitHub Pages:** [link para a página]
+
+## Esquema do circuito
+
+![Esquema do circuito](esquema.jpeg)
+
+O esquema que se segue inclui um segundo LED conectado no pino D2 do Arduino, que, apesar de não aparecer na imagem do esquema do circuito, dado à imagem ter sido registada antes da integração do segundo LED, pareceu-nos relevante integrar no esquema, pois, é efetivamente um elemento do projeto. 
+
+| Pino do Arduino | Ligado a |
+| [A0] | [sinal do distance Sensor Pin] |
+| [D6] | [LED] |
+| [D2] | [LED] | 
+| 5V / GND | [alimentação] |
+
+## d) MCU + Algoritmo
+
+### Como funciona
+
+No `setup()`, o `Serial.begin(9600)` ativa a comunuicação serial a uma velocidade de 9600 Baud, permitindo enviar as informações e os valores do sensor para o Serial Monitor. De seguida, os LEDs são inicializados `leds.begin()` e é lhes definido o seu valor máximo do brilho como 60 através do `maxLedBrightness` definido para 60. O `leds.clear` faz com que qualquer cor previamente armazenada nos LEDs seja retirada, onde então o `leds.show()` faz com que os LEDs fiquem apagados. Todos estes comandos encontram-se repetidos de modo a serem igualemnte aplicados para o segundo conjunto de LEDs.
+
+De seguida, a cada volta do `loop()` o valor do sensor de distância infrared é lido com o `int sensorReading = analogRead(distSensorPin);` e é então enviado para o Serial Monitor através do `Serial.print("Sensor reading: ");`. Depois o valor do sensor é convertido numa quantidade de LEDs onde 80 corresponde a 3 LEDS e o valor de 440 corresponde a 30 LEDs de acordo com `int pixelsToLight = map(sensorReading, 80, 440, initialLedCount, ledCount);`. Esta conversão serve para que os LEDs possam ser acesos gradualmente de acordo com valores proporcionais, neste caso, acendendo cada LED aproximadamente de 15 em 15. Até aqui o Arduino lê o sensor e transforma os seus valores numa quantidade de LEDs e envia esta informação para o Serial Monitor.
+Através do `pixelsToLight = constrain(pixelsToLight, 0, ledCount);` o número de LEDs fica contido entre o 0 e o 30, de modo a que o programa não se consiga acender mais ou menos que o número de LEDs definido. Com o `if (pixelsToLight > 0) / {leds.fill(leds.Color(255, 255, 255), 0, pixelsToLight); / ledsD2.fill(ledsD2.Color(255, 255, 255), 0, pixelsToLight);}` é definida a cor branca enquanto cor a ser emitida pelos LEDs e é também definida uma direção pela qual os LEDs acendem, a partir do primeiro LED, neste caso indicado pelo 0. O comando `leds.show();` é o que permite as fitas de LEDs estarem prontas para que nelas se tornem visíveis as alterações conforme os valores. Por fim, o `delay(100);` pausa o programa por 100 milissegundos até que o loop retome e repita todo o processo.
+
+```
+SE o valor do sensor ultrapassar o limiar de 80 e for aumentando 
+ENTÃO os LEDs acendem gradualmente 
+SENÃO os LEDs desligam progressivamente de acordo com a diminuição dos valores lidos pelo sensor.
+```
+
+### Calibração
+
+A primeira calibração foi feita manualmente, de modo a se perceber ao certo a partir de que distância é que o sensor começava a ler os valores corretamente e até que distância conseguia reconhecer o objeto/pessoa. Deste modo:
+
+| a 150 mm do sensor | 490 |
+| a 500 mm do sensor | 223 |
+
+ `distance = map(distance, 470, 223, 150, 490);` 
+
+No entando, foram-se realizando várias alterações a esta calibração de modo a que os valores melhor correspondessem ao que desejávamos. Seguem-se dois exemplos de duas situações obtidas no Serial Monitor:
+
+sensor reading: 72 | mapped distance: 697 | pixels lit: 0
+sensor reading: 658 | mapped distance: -37 | pixels lit: 30
+
+Deste modo, os valores finais da calibração acabaram por ficar os seguintes: 
+
+| **Limiar mínimo escolhido** | **[80]** | Começa por acender 3 píxeis dos LEDs |
+| **Limiar máximo escolhido** | **[440]** | Todos os 30 píxeis dos LEDs estão acesos |
+
+  
+### Código
+
+O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
+
+## e) Referências técnicas
+
+[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
+
+- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
+- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+
+## Registo do protótipo
+
+[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+
+![Protótipo em uso](media/prototipo-01.jpg)
+
+**Vídeo:** [https://youtu.be/HauRdWVm5vQ]
+
+## Processo
+
+Este projeto de computação física surgiu com o interesse em explorar o movimento e o gesto enquanto manipuladores da luz. Assim, as primeiras iterações deste projeto deram-se com recurso ao sensor Grove-Gesture V1.0 da Seeed Studio, onde com este e a sua capacidade de realizar 9 gestos diferentes, procurei realizar alterações na intensidade de luz emitida pelos LEDs.
+Dada a origem deste projeto e a sua melhor ligação com o projeto artístico de Projeto em Artes Tecnologia e Multimédia I, não nos pareceu nem viável nem particularmente interessante articular este projeto com o (com)FORMA. 
+
+- **Iteração 1: Sensor Grove-Gesture V1.0 Seeed Studio** 
+
+Deste modo, começou-se por seguir o tutorial de instalação do software como indicado na wiki do Seeed Studio - https://wiki.seeedstudio.com/Grove-Gesture_v1.0/ - adicionaram-se as libraries para o reconhecimento de gestos do sensor e para os LEDs.
+Para quatro dos gestos foram-lhes atribuidos comandos:
+    - Up: acende um pixel do LED
+    - Down: desliga um pixel do LED
+    - Poll: acende entre 1 a 5 pixeis do LED
+    - Push: apaga entre 1 a 5 pixeis do LED
+
+O código resultante desta primeira iteração foi o seguinte:
+
+`#include <Arduino.h>
+#include <Wire.h>
+#include <Adafruit_NeoPixel.h>
+#include "Gesture.h"
+
+constexpr uint8_t LED_PIN = 6;
+constexpr uint8_t LED_COUNT = 30;
+
+Adafruit_NeoPixel led(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
+uint8_t litPixelCount = 0;
+paj7620 paj7620Sensor;
+pag7660 pag7660Sensor;
+pag7660 pag7660SensorAlt(GESTURE_COMBINED_MODE, true);
+
+enum class SensorType : uint8_t {
+    None,
+    PAJ7620,
+    PAG7660
+};
+
+SensorType activeSensor = SensorType::None;
+pag7660 *activePag7660 = nullptr;
+
+void setLitPixelCount(uint8_t count) {
+    litPixelCount = count > LED_COUNT ? LED_COUNT : count;
+    for (uint8_t pixel = 0; pixel < LED_COUNT; ++pixel) {
+        led.setPixelColor(pixel, pixel < litPixelCount ? led.Color(255, 255, 255) : 0);
+    }
+    led.show();
+}
+
+void reportPixelCount(const char *gestureName) {
+    Serial.print(gestureName);
+    Serial.print(" detected - pixels on: ");
+    Serial.println(litPixelCount);
+}
+
+bool hasI2CDevice(uint8_t address) {
+    Wire.beginTransmission(address);
+    return Wire.endTransmission() == 0;
+}
+
+void setup() {
+    led.begin();
+    led.setBrightness(40);
+    setLitPixelCount(0);
+
+    Serial.begin(9600);
+    randomSeed(analogRead(A0) ^ micros());
+
+    Wire.begin();
+    bool foundI2CDevice = false;
+    for (uint8_t address = 0x08; address <= 0x77; ++address) {
+        if (hasI2CDevice(address)) {
+            foundI2CDevice = true;
+            Serial.print("I2C device found at 0x");
+            Serial.println(address, HEX);
+        }
+    }
+
+    if (hasI2CDevice(0x73)) {
+        if (paj7620Sensor.init()) {
+            activeSensor = SensorType::PAJ7620;
+            Serial.println("PAJ7620 initialization successful");
+        } else {
+            Serial.println("PAJ7620 found at 0x73, but initialization failed");
+        }
+    } else if (hasI2CDevice(0x68)) {
+        if (pag7660Sensor.init()) {
+            activeSensor = SensorType::PAG7660;
+            activePag7660 = &pag7660Sensor;
+            Serial.println("PAG7660 initialization successful");
+        } else {
+            Serial.println("PAG7660 found at 0x68, but initialization failed");
+        }
+    } else if (hasI2CDevice(0x60)) {
+        if (pag7660SensorAlt.init()) {
+            activeSensor = SensorType::PAG7660;
+            activePag7660 = &pag7660SensorAlt;
+            Serial.println("PAG7660 initialization successful at 0x60");
+        } else {
+            Serial.println("PAG7660 found at 0x60, but initialization failed");
+        }
+    } else if (!foundI2CDevice) {
+        Serial.println("No I2C devices found. Check sensor power, SDA and SCL.");
+    } else {
+        Serial.println("No supported gesture sensor found (expected 0x73, 0x68 or 0x60).");
+    }
+}
+
+void loop() {
+    if (activeSensor == SensorType::PAJ7620) {
+        paj7620_gesture_t gesture;
+        if (!paj7620Sensor.getResult(gesture)) {
+            return;
+        }
+
+        if (gesture == UP) {
+            if (litPixelCount == 0) {
+                setLitPixelCount(1);
+            }
+            reportPixelCount("UP");
+        } else if (gesture == DOWN) {
+            setLitPixelCount(0);
+            reportPixelCount("DOWN");
+        } else if (gesture == LEFT) {
+            Serial.println("LEFT detected");
+        } else if (gesture == RIGHT) {
+            Serial.println("RIGHT detected");
+        } else if (gesture == PUSH) {
+            if (litPixelCount > 0) {
+                setLitPixelCount(litPixelCount - 1);
+            }
+            reportPixelCount("PUSH");
+        } else if (gesture == POLL) {
+            const uint8_t requestedIncrease = random(1, 6);
+            const uint8_t availablePixels = LED_COUNT - litPixelCount;
+            const uint8_t actualIncrease = requestedIncrease < availablePixels
+                ? requestedIncrease
+                : availablePixels;
+            setLitPixelCount(litPixelCount + actualIncrease);
+            Serial.print("POLL added ");
+            Serial.print(actualIncrease);
+            Serial.print(" pixels - pixels on: ");
+            Serial.println(litPixelCount);
+        } else if (gesture == CLOCKWISE) {
+            Serial.println("CLOCKWISE detected");
+        } else if (gesture == ANTI_CLOCKWISE) {
+            Serial.println("ANTI-CLOCKWISE detected");
+        } else if (gesture == WAVE) {
+            Serial.println("WAVE detected");
+        }
+    } else if (activeSensor == SensorType::PAG7660) {
+        pag7660_gesture_t gesture;
+        if (!activePag7660->getResult(gesture)) {
+            return;
+        }
+
+        if (gesture.type == 9) {
+            if (litPixelCount == 0) {
+                setLitPixelCount(1);
+            }
+            reportPixelCount("Swipe right");
+        } else if (gesture.type == 8) {
+            setLitPixelCount(0);
+            reportPixelCount("Swipe left");
+        }
+    }
+}`
+
+
+No entanto, apesar dos comandos de acordo com os gestos estarem a resultar, este sensor criava sempre a limitação de termos que estar muito perto do sensor para que o mesmo conseguisse reconhecer os gestos.
+Deste modo, pareceu-nos adequado mudar para um sensor que nos permitisse controlar os LEDs a partir duma maior distância, tendo sido o Analog Infrared Distance Measuring Sensor(20-150cm) do Seeed Studio o sensor escolhido para tal. 
+
+- **Iteração 2: Infrared Distance Sensor** 
+
+A transição para este sensor começou por se escrever o código para a leitura analógica do sensor (a escrita deste código foi realizada com ajuda do professor):
+
+`#include <Arduino.h>
+
+#define distSensorPin A0 // Pin connected to the distance sensor
+
+int distance; // Variable to store the distance value
+
+void setup() {
+  Serial.begin(9600); // Initialize serial communication at 9600 baud rate
+}
+
+void loop() {
+  distance = analogRead(distSensorPin); // Read the analog value from the distance sensor
+  distance = map(distance, 150, 500, 150, 500); // Map the analog value to a distance range (0-100 cm)
+  Serial.print("Distance: "); // Print the label
+  Serial.println(distance); // Print the distance value
+  delay(100); // Wait for 1 second before the next reading
+}`
+
+De seguida, realizou-se a calibração manual como já foi descrita previamente e então foi dado o seguinte prompt ao Copilot: "Faz com que, a partir da distância de 600, o LED no pin D6 ligue todos os seus 30 pixels numa luz muito ténue". 
+Segue-se uma imagem que ilustra o que resultou deste prompt.
+
+![Iteração 2](iteração2.jpeg)
+
+- **Iteração 3: Controlo dos píxeis através da distância**
+
+Com recurso ao Copilot começámos a escrever o código de modo a que 
+
+## Uso de IA
+
+[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+
+---
+
+## Como reproduzir este projeto
+
+1. Clonar o repositório e abri-lo no VSCode com a extensão **PlatformIO** (**PIO Home → Projects → Add Existing**).
+2. Montar o circuito segundo o [esquema](#esquema-do-circuito).
+3. Ligar o Arduino por USB e fazer **Upload**.
+4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
+
+Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
