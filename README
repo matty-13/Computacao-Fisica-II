@@ -1,6 +1,6 @@
 # [Dentro duma casca]
 
-> [«Um objeto que ilumina quando uma companhia se aproxima.»]
+> [«Um objeto que se ilumina quando uma companhia se aproxima.»]
 
 ![Fotografia principal do protótipo](media/fotoprincipal.png)
 
@@ -18,12 +18,12 @@ Recorrendo à criação artística enquanto meio que rompe a casca que nela nos 
 
 ## b) Referências
 
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+- **[Daniel Bodelson - Santa Fe, NM - "ISOLATION" óleo, 54x56"](https://pin.it/5myaD3BlZ)** — ideia principal para o objecto escultórico da "casca"
+- **[Mind controlled LED art](https://www.reddit.com/r/arduino/comments/pjwywu/mind_controlled_led_art_with_an_arduino_uno_and/)** — utilização dos LEDs sob a influência dum sensor
+- **[motus_art - "Aureole"](https://www.instagram.com/p/B_iD75LnB4-/)** — outra alternativa da mesma ideia que a anterior, desta vez, o som/música enquanto fator de alteração dos LEDs
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
 
-![Referência visual](media/referencia-01.jpg)
+![Referência Visual](<media/referencia visual.jpg>)
 
 ## c) Inputs / Outputs
 
@@ -99,16 +99,13 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## e) Referências técnicas
 
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+- **[Seeed Studio Wiki | Grove-Gesture V1.0](https://wiki.seeedstudio.com/Grove-Gesture_v1.0/)** — biblioteca
+- **[Proximity sensor – What is it and what is it used for?](https://botland.store/blog/proximity-sensor-what-is-it-and-what-is-it-used-for/)** — melhor entendimento sobre os sensores de distância/proximidade que permitiram escolher qual sensor melhor se adequaria ao projeto
 
 ## Registo do protótipo
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
-
-![Protótipo em uso](media/prototipo-01.jpg)
+![Protótipo em uso](media/fotoprincipal.png)
 
 **Vídeo:** [https://youtu.be/HauRdWVm5vQ]
 
