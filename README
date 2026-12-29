@@ -311,11 +311,26 @@ Segue-se uma imagem que ilustra o que resultou deste prompt.
 
 - **Iteração 3: Controlo dos píxeis através da distância**
 
-Com recurso ao Copilot começámos a escrever o código de modo a que 
+Apesar do controlo da intensidade dos LEDs através da distância estar a resultar, o contraste que provocava não era suficiente. Assim, com recurso ao Copilot, começámos a escrever o código de modo a que, agora, a distância controlasse a quantidade de píxeis da fita de LEDs, onde melhor pudémos explorar esta questão de criar contrastes maiores, entre a escuridão e uma grande intensidade luminosa.
+
+- **Iteração 4: Adição duma 2ª fita de LEDs**
+
+Com o código pronto e prestes a colocar a fita de LEDs dentro da "casca", ou seja, a peça escultórica na qual os LEDs haviam de ficar, pareceu-nos importante adicionar ao Arduino e ao protótipo uma segunda fita de LEDs. Deste modo, com ajuda do Copilot, duplicámos algumas das linhas de código relativas à primeira fita de LEDs, ajustando-as para que se aplicassem aos novos LEDs.
+No entanto, quando fomos testar, aconteceu que o led começou a dar várias cores para além do branco. Assim, pedimos logo ao Copilot para o corrigir, de modo a que apenas luz branca saísse dos LEDs, e assim foi.
+
+- **Iteração 5: Montagem e ajustes finais**
+
+Por fim, colocámos as fitas de LEDs dentro da "casca", colocámos o Arduino e os cabos de modo a que ficassem o menos visíveis dentro do possível e começámos a fazer os testes finais. 
+Graças a estes testes, tivémos que realizar diversos ajustes, e, de acordo com os valores que íamos vendo no Serial Monitor, fomos calibrando o protótipo até que ficássemos satisfeitos.
+
+`int pixelsToLight = map(sensorReading, 80, 440,
+                          initialLedCount, ledCount);`
+
+Assim, os LEDs ficam completamente apagados na ausência duma "companhia" e com a aproximação dessa mesma, os LEDs vão acendendo até ao total de cada uma das fitas, simultaneamente.
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+Para este projeto, o Copilot foi muito utilizado para a escrita do código e para a correção de erros, ao que todo o código escrito com recurso ao Copilot foi testado constantemente. Toda a documentação e texto escrito no README foi feito pela dupla deste projeto - Kenai Mendonça e Matilde Jorge - tal como a etapa final deste projeto onde se realizaram diversos ajustes manuais aos valores da calibração inicial.
 
 ---
 
