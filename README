@@ -2,7 +2,7 @@
 
 > [«Um objeto que ilumina quando uma companhia se aproxima.»]
 
-![Fotografia principal do protótipo](fotoprincipal.png)
+![Fotografia principal do protótipo](media/fotoprincipal.png)
 
 **Dupla:** [Kenai Mendonça] · [Matilde Jorge]\
 **Turma:** [TJ]\
@@ -48,7 +48,7 @@ Recorrendo à criação artística enquanto meio que rompe a casca que nela nos 
 
 ## Esquema do circuito
 
-![Esquema do circuito](esquema.jpeg)
+![Esquema do circuito](media/esquema.jpeg)
 
 O esquema que se segue inclui um segundo LED conectado no pino D2 do Arduino, que, apesar de não aparecer na imagem do esquema do circuito, dado à imagem ter sido registada antes da integração do segundo LED, pareceu-nos relevante integrar no esquema, pois, é efetivamente um elemento do projeto. 
 
@@ -307,7 +307,7 @@ void loop() {
 De seguida, realizou-se a calibração manual como já foi descrita previamente e então foi dado o seguinte prompt ao Copilot: "Faz com que, a partir da distância de 600, o LED no pin D6 ligue todos os seus 30 pixels numa luz muito ténue". 
 Segue-se uma imagem que ilustra o que resultou deste prompt.
 
-![Iteração 2](iteração2.jpeg)
+![Iteração 2](media/iteração2.jpeg)
 
 - **Iteração 3: Controlo dos píxeis através da distância**
 
